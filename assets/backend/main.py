@@ -473,6 +473,55 @@ def check_admin_access(
         "role": current_member["role"]
     }
 
+
+@app.get("/api/admin/statistics")
+def get_admin_statistics(
+    current_member: dict = Depends(require_admin)
+):
+    with get_db_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT
+                    (
+                        SELECT COUNT(*)
+                        FROM public.members
+                    ) AS total_members,
+
+                    (
+                        SELECT COUNT(*)
+                        FROM public.events
+                        WHERE event_date >= CURRENT_TIMESTAMP
+                    ) AS upcoming_events,
+
+                    (
+                        SELECT COUNT(*)
+                        FROM public.event_bookings
+                    ) AS total_bookings,
+
+                    (
+                        SELECT COALESCE(
+                            SUM(e.max_participants), 0
+                        )
+                        FROM public.events e
+                        WHERE e.event_date >= CURRENT_TIMESTAMP
+                    ) - (
+                        SELECT COUNT(*)
+                        FROM public.event_bookings b
+                        INNER JOIN public.events e
+                            ON e.event_id = b.event_id
+                        WHERE e.event_date >= CURRENT_TIMESTAMP
+                    ) AS available_places;
+            """)
+
+            statistics = cursor.fetchone()
+
+    return {
+        "total_members": statistics[0],
+        "upcoming_events": statistics[1],
+        "total_bookings": statistics[2],
+        "available_places": statistics[3]
+    }
+
 @app.post("/api/events/{event_id}/book", status_code=201)
 def book_event(
     event_id: int,

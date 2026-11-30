@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Meta tags for search engines -->
+    <meta
+      name="description"
+      content="Forewalk Games - A running club for people who love games."
+    />
+    <meta
+      name="keywords"
+      content="Forewalk Games, games club, runners, UK, sport, exercise"
+    />
+
+    <!-- Page title -->
+    <title>Administrator Dashboard | Forewalk Games</title>
+
+    <!-- Favicon -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon/favicon-16x16.png"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- Shared header -->
+    <div id="header-container"></div>
+
+    <!-- Main content -->
+    <main class="admin-dashboard">
+      <section id="admin-dashboard" hidden>
+        <h1>Administrator Dashboard</h1>
+
+        <p>Welcome back, <strong id="admin-name"></strong>!</p>
+
+        <section id="admin-overview">
+  <h2>Overview</h2>
+  <p>Manage your Forewalk Games community.</p>
+
+  <div class="admin-statistics">
+    <article class="stat-card">
+      <i class="fa-solid fa-users" aria-hidden="true"></i>
+      <h3>Total Members</h3>
+      <p id="stat-total-members">—</p>
+    </article>
+
+    <article class="stat-card">
+      <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+      <h3>Upcoming Events</h3>
+      <p id="stat-upcoming-events">—</p>
+    </article>
+
+    <article class="stat-card">
+      <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+      <h3>Total Bookings</h3>
+      <p id="stat-total-bookings">—</p>
+    </article>
+
+    <article class="stat-card">
+      <i class="fa-solid fa-chair" aria-hidden="true"></i>
+      <h3>Available Event Places</h3>
+      <p id="stat-available-places">—</p>
+    </article>
+  </div>
+
+  <p id="statistics-message" role="status"></p>
+</section>
+
+      <p id="admin-message" role="status" aria-live="polite">
+        Checking administrator permissions...
+      </p>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <ul id="social-networks">
+        <li>
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit our Facebook page (opens in a new tab)"
+          >
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.x.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit our X page (opens in a new tab)"
+          >
+            <i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit our YouTube page (opens in a new tab)"
+          >
+            <i class="fa-brands fa-square-youtube" aria-hidden="true"></i>
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit our Instagram page (opens in a new tab)"
+          >
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </footer>
+
+    <!-- Font Awesome kit -->
+    <script
+      src="https://kit.fontawesome.com/d0511671cd.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script type="module" src="assets/js/admin.js"></script>
+    <script type="module" src="assets/js/navigation.js"></script>
+  </body>
+</html>
