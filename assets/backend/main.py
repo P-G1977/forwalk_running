@@ -53,6 +53,12 @@ class MemberLogin(BaseModel):
     email: EmailStr
     password: str
 
+class EventCreate(BaseModel):
+    event_name: str = Field(min_length=3, max_length=150)
+    description: str = Field(min_length=10, max_length=2000)
+    event_date: datetime
+    location: str = Field(min_length=3, max_length=255)
+    max_participants: int = Field(ge=1, le=1000)
 
 def get_db_connection():
     return psycopg.connect(
@@ -575,6 +581,50 @@ def get_admin_events(
         }
         for event in events
     ]
+
+@app.post("/api/admin/events", status_code=201)
+def create_admin_event(
+    event: EventCreate,
+    current_member: dict = Depends(require_admin)
+):
+    if event.event_date.utcoffset() is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Event date must include a timezone."
+        )
+
+    if event.event_date <= datetime.now(timezone.utc):
+        raise HTTPException(
+            status_code=400,
+            detail="Event date must be in the future."
+        )
+
+    with get_db_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                INSERT INTO public.events (
+                    event_name,
+                    description,
+                    event_date,
+                    location,
+                    max_participants
+                )
+                VALUES (%s, %s, %s, %s, %s)
+                RETURNING event_id;
+            """, (
+                event.event_name,
+                event.description,
+                event.event_date,
+                event.location,
+                event.max_participants
+            ))
+
+            event_id = cursor.fetchone()[0]
+
+    return {
+        "message": "Event created successfully.",
+        "event_id": event_id
+    }
 
 @app.post("/api/events/{event_id}/book", status_code=201)
 def book_event(
