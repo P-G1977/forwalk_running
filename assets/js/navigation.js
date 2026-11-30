@@ -4,18 +4,21 @@ async function updateNavigation() {
   const signupLink = document.getElementById("nav-signup");
   const loginLink = document.getElementById("nav-login");
   const accountLink = document.getElementById("nav-account");
+  const adminLink = document.getElementById("nav-admin");
 
-  if (!signupLink || !loginLink || !accountLink) {
-    return;
-  }
+  if (!signupLink || !loginLink || !accountLink || !adminLink) {
+  return;
+}
 
   try {
     const member = await getCurrentMember();
     const isLoggedIn = member !== null;
+    const isAdmin = isLoggedIn && member.role === "admin";
 
     signupLink.hidden = isLoggedIn;
     loginLink.hidden = isLoggedIn;
     accountLink.hidden = !isLoggedIn;
+    adminLink.hidden = !isAdmin;
   } catch (error) {
     console.error("Unable to update navigation:", error);
   }
