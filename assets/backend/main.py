@@ -522,6 +522,60 @@ def get_admin_statistics(
         "available_places": statistics[3]
     }
 
+@app.get("/api/admin/events")
+def get_admin_events(
+    current_member: dict = Depends(require_admin)
+):
+    with get_db_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT
+                    e.event_id,
+                    e.event_name,
+                    e.description,
+                    e.event_date,
+                    e.location,
+                    e.max_participants,
+                    COUNT(b.booking_id) AS total_bookings,
+                    e.max_participants - COUNT(b.booking_id)
+                        AS available_places,
+                    CASE
+                        WHEN e.event_date < CURRENT_TIMESTAMP
+                            THEN 'Past'
+                        WHEN COUNT(b.booking_id) >= e.max_participants
+                            THEN 'Full'
+                        ELSE 'Upcoming'
+                    END AS event_status
+                FROM public.events AS e
+                LEFT JOIN public.event_bookings AS b
+                    ON b.event_id = e.event_id
+                GROUP BY
+                    e.event_id,
+                    e.event_name,
+                    e.description,
+                    e.event_date,
+                    e.location,
+                    e.max_participants
+                ORDER BY e.event_date DESC;
+            """)
+
+            events = cursor.fetchall()
+
+    return [
+        {
+            "event_id": event[0],
+            "event_name": event[1],
+            "description": event[2],
+            "event_date": event[3],
+            "location": event[4],
+            "max_participants": event[5],
+            "total_bookings": event[6],
+            "available_places": event[7],
+            "event_status": event[8]
+        }
+        for event in events
+    ]
+
 @app.post("/api/events/{event_id}/book", status_code=201)
 def book_event(
     event_id: int,

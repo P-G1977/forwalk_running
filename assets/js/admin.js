@@ -41,6 +41,7 @@ async function loadAdminDashboard() {
     adminDashboard.hidden = false;
     adminMessage.hidden = true;
     await loadAdminStatistics();
+    await loadAdminEvents();
   } catch (error) {
     console.error("Administrator dashboard error:", error);
     adminMessage.textContent = "Unable to load administrator dashboard.";
@@ -79,6 +80,64 @@ async function loadAdminStatistics() {
   } catch (error) {
     console.error("Statistics error:", error);
     statisticsMessage.textContent = "Unable to load statistics.";
+  }
+}
+
+async function loadAdminEvents() {
+  const tableBody = document.getElementById("admin-events-body");
+  const eventsMessage = document.getElementById("admin-events-message");
+
+  try {
+    eventsMessage.textContent = "Loading events...";
+
+    const response = await fetch(`${API_BASE_URL}/api/admin/events`, {
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Events request failed: ${response.status}`);
+    }
+
+    const events = await response.json();
+
+    tableBody.replaceChildren();
+
+    if (events.length === 0) {
+      eventsMessage.textContent = "No events found.";
+      return;
+    }
+
+    events.forEach((event) => {
+      const row = document.createElement("tr");
+
+      const formattedDate = new Date(event.event_date).toLocaleString("en-GB", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Europe/London",
+      });
+
+      const values = [
+        event.event_name,
+        formattedDate,
+        event.location,
+        `${event.total_bookings} / ${event.max_participants}`,
+        event.available_places,
+        event.event_status,
+      ];
+
+      values.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      tableBody.appendChild(row);
+    });
+
+    eventsMessage.textContent = "";
+  } catch (error) {
+    console.error("Admin events error:", error);
+    eventsMessage.textContent = "Unable to load events.";
   }
 }
 

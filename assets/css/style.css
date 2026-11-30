@@ -868,6 +868,60 @@ main {
   margin-top: 15px;
 }
 
+/* Administrator event management */
+
+#admin-event-management {
+  margin-top: 40px;
+}
+
+#admin-event-management > p {
+  margin-top: 10px;
+}
+
+.admin-table-wrapper {
+  margin-top: 25px;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-events-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.admin-events-table th {
+  background-color: var(--forest, #243d32);
+  color: #fff;
+  text-align: left;
+  padding: 16px;
+  font-weight: 700;
+}
+
+.admin-events-table td {
+  padding: 16px;
+  border-bottom: 1px solid #dce5d6;
+  vertical-align: middle;
+}
+
+.admin-events-table tbody tr:nth-child(even) {
+  background-color: #f5f7f3;
+}
+
+.admin-events-table tbody tr:hover {
+  background-color: #dce5d6;
+}
+
+.admin-events-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#admin-events-message {
+  margin-top: 15px;
+}
+
 /* Tablets */
 @media screen and (min-width: 600px) {
   .gallery-grid {
