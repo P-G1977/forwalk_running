@@ -1,4 +1,5 @@
 import { getCurrentMember } from "./auth-api.js";
+import { loadHeader } from "./header.js";
 
 async function updateNavigation() {
   const signupLink = document.getElementById("nav-signup");
@@ -42,5 +43,12 @@ function highlightActivePage() {
   });
 }
 
-highlightActivePage();
-updateNavigation();
+async function initialiseNavigation() {
+  await loadHeader();
+
+  highlightActivePage();
+
+  await updateNavigation();
+}
+
+initialiseNavigation();
