@@ -11,14 +11,16 @@
 -- ==========================================================
 
 -- 1. MEMBERS
--- Stores registered website members.
+-- Stores registered website members and their roles.
 
 CREATE TABLE IF NOT EXISTS public.members (
     member_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    role VARCHAR(20) NOT NULL DEFAULT 'member',
+    CONSTRAINT chk_members_role CHECK (role IN ('member', 'admin'))
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS ux_members_email_lower

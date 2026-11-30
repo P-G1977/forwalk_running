@@ -138,7 +138,8 @@ def get_current_member(
                 SELECT
                     ms.member_id,
                     m.full_name,
-                    m.email
+                    m.email,
+                    m.role
                 FROM public.member_sessions AS ms
                 INNER JOIN public.members AS m
                     ON m.member_id = ms.member_id
@@ -158,10 +159,22 @@ def get_current_member(
         )
 
     return {
-        "member_id": session[0],
-        "full_name": session[1],
-        "email": session[2]
+    "member_id": session[0],
+    "full_name": session[1],
+    "email": session[2],
+    "role": session[3]
     }
+
+def require_admin(
+    current_member: dict = Depends(get_current_member)
+):
+    if current_member["role"] != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Administrator access required"
+        )
+
+    return current_member
 
 
 @app.get("/api/health")
@@ -445,6 +458,20 @@ def get_my_booking_details(
         }
         for row in rows
     ]
+
+# --------------------------------------------------
+# ADMINISTRATOR ENDPOINTS
+# --------------------------------------------------
+
+@app.get("/api/admin/check")
+def check_admin_access(
+    current_member: dict = Depends(require_admin)
+):
+    return {
+        "message": "Administrator access granted",
+        "member_id": current_member["member_id"],
+        "role": current_member["role"]
+    }
 
 @app.post("/api/events/{event_id}/book", status_code=201)
 def book_event(
