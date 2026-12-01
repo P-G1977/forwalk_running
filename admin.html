@@ -84,6 +84,82 @@
   <p id="statistics-message" role="status"></p>
 </section>
 
+<!-- Create Event -->
+<section id="admin-create-event">
+  <h2>Create New Event</h2>
+  <p>Add a new event to the Forewalk Games community.</p>
+
+  <form id="create-event-form">
+
+    <div class="form-group full-width">
+      <label for="event-name">Event name</label>
+      <input
+        type="text"
+        id="event-name"
+        name="event_name"
+        minlength="3"
+        maxlength="150"
+        required
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="event-description">Description</label>
+      <textarea
+        id="event-description"
+        name="description"
+        minlength="10"
+        maxlength="2000"
+        rows="4"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="event-date">Event date and time</label>
+      <input
+        type="datetime-local"
+        id="event-date"
+        name="event_date"
+        required
+      />
+    </div>
+
+
+    <div class="form-group">
+      <label for="event-capacity">Maximum participants</label>
+      <input
+        type="number"
+        id="event-capacity"
+        name="max_participants"
+        min="1"
+        max="1000"
+        required
+      />
+    </div>
+
+    <div class="form-group full-width">
+      <label for="event-location">Location</label>
+      <input
+        type="text"
+        id="event-location"
+        name="location"
+        minlength="3"
+        maxlength="255"
+        required
+      />
+    </div>
+
+<button type="submit" id="create-event-button">
+  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+  Create Event
+</button>
+
+    <p id="create-event-message" role="status"></p>
+
+  </form>
+</section>
+
 <!-- Event management -->
 <section id="admin-event-management">
   <h2>Manage Events</h2>
