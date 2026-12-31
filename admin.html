@@ -84,14 +84,30 @@
   <p id="statistics-message" role="status"></p>
 </section>
 
-<!-- Create Event -->
-<section id="admin-create-event">
-  <h2>Create New Event</h2>
-  <p>Add a new event to the Forewalk Games community.</p>
+<!-- Event management -->
+<section id="admin-event-management">
+  <h2>Manage Events</h2>
+  <p>View and manage your Forewalk Games events.</p>
+
+  <!-- Create event controls -->
+<button
+  type="button"
+  id="show-create-event"
+  class="admin-button"
+  aria-expanded="false"
+  aria-controls="create-event-panel"
+>
+  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+  Create Event
+</button>
+
+<!-- Event creation panel -->
+<section id="create-event-panel" hidden>
+  <h3>Create New Event</h3>
+  <p>Enter the details for your new Forewalk Games event.</p>
 
   <form id="create-event-form">
-
-    <div class="form-group full-width">
+    <div class="admin-form-group">
       <label for="event-name">Event name</label>
       <input
         type="text"
@@ -103,19 +119,19 @@
       />
     </div>
 
-    <div class="form-group full-width">
+    <div class="admin-form-group">
       <label for="event-description">Description</label>
       <textarea
         id="event-description"
         name="description"
         minlength="10"
         maxlength="2000"
-        rows="4"
+        rows="5"
         required
       ></textarea>
     </div>
 
-    <div class="form-group">
+    <div class="admin-form-group">
       <label for="event-date">Event date and time</label>
       <input
         type="datetime-local"
@@ -125,20 +141,7 @@
       />
     </div>
 
-
-    <div class="form-group">
-      <label for="event-capacity">Maximum participants</label>
-      <input
-        type="number"
-        id="event-capacity"
-        name="max_participants"
-        min="1"
-        max="1000"
-        required
-      />
-    </div>
-
-    <div class="form-group full-width">
+    <div class="admin-form-group">
       <label for="event-location">Location</label>
       <input
         type="text"
@@ -150,20 +153,42 @@
       />
     </div>
 
-<button type="submit" id="create-event-button">
-  <i class="fa-solid fa-plus" aria-hidden="true"></i>
-  Create Event
-</button>
+    <div class="admin-form-group">
+      <label for="event-max-participants">
+        Maximum participants
+      </label>
+      <input
+        type="number"
+        id="event-max-participants"
+        name="max_participants"
+        min="1"
+        max="1000"
+        step="1"
+        required
+      />
+    </div>
 
-    <p id="create-event-message" role="status"></p>
+    <div class="admin-form-actions">
+      <button type="submit" class="admin-button">
+        Create Event
+      </button>
 
+      <button
+        type="button"
+        id="cancel-create-event"
+        class="admin-button-secondary"
+      >
+        Cancel
+      </button>
+    </div>
+
+    <p
+      id="create-event-message"
+      role="status"
+      aria-live="polite"
+    ></p>
   </form>
 </section>
-
-<!-- Event management -->
-<section id="admin-event-management">
-  <h2>Manage Events</h2>
-  <p>View and manage your Forewalk Games events.</p>
 
   <div class="admin-table-wrapper">
     <table class="admin-events-table">
