@@ -89,6 +89,107 @@
   <h2>Manage Events</h2>
   <p>View and manage your Forewalk Games events.</p>
 
+  <!-- Create event controls -->
+<button
+  type="button"
+  id="show-create-event"
+  class="admin-button"
+  aria-expanded="false"
+  aria-controls="create-event-panel"
+>
+  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+  Create Event
+</button>
+
+<!-- Event creation panel -->
+<section id="create-event-panel" hidden>
+  <h3>Create New Event</h3>
+  <p>Enter the details for your new Forewalk Games event.</p>
+
+  <form id="create-event-form">
+    <div class="admin-form-group">
+      <label for="event-name">Event name</label>
+      <input
+        type="text"
+        id="event-name"
+        name="event_name"
+        minlength="3"
+        maxlength="150"
+        required
+      />
+    </div>
+
+    <div class="admin-form-group">
+      <label for="event-description">Description</label>
+      <textarea
+        id="event-description"
+        name="description"
+        minlength="10"
+        maxlength="2000"
+        rows="5"
+        required
+      ></textarea>
+    </div>
+
+    <div class="admin-form-group">
+      <label for="event-date">Event date and time</label>
+      <input
+        type="datetime-local"
+        id="event-date"
+        name="event_date"
+        required
+      />
+    </div>
+
+    <div class="admin-form-group">
+      <label for="event-location">Location</label>
+      <input
+        type="text"
+        id="event-location"
+        name="location"
+        minlength="3"
+        maxlength="255"
+        required
+      />
+    </div>
+
+    <div class="admin-form-group">
+      <label for="event-max-participants">
+        Maximum participants
+      </label>
+      <input
+        type="number"
+        id="event-max-participants"
+        name="max_participants"
+        min="1"
+        max="1000"
+        step="1"
+        required
+      />
+    </div>
+
+    <div class="admin-form-actions">
+      <button type="submit" class="admin-button">
+        Create Event
+      </button>
+
+      <button
+        type="button"
+        id="cancel-create-event"
+        class="admin-button-secondary"
+      >
+        Cancel
+      </button>
+    </div>
+
+    <p
+      id="create-event-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+  </form>
+</section>
+
   <div class="admin-table-wrapper">
     <table class="admin-events-table">
       <thead>

@@ -4,6 +4,12 @@ import { getCurrentMember } from "./auth-api.js";
 const adminDashboard = document.getElementById("admin-dashboard");
 const adminMessage = document.getElementById("admin-message");
 const adminName = document.getElementById("admin-name");
+// Event creation elements
+const showCreateEventButton = document.getElementById("show-create-event");
+const createEventPanel = document.getElementById("create-event-panel");
+const createEventForm = document.getElementById("create-event-form");
+const cancelCreateEventButton = document.getElementById("cancel-create-event");
+const createEventMessage = document.getElementById("create-event-message");
 
 async function loadAdminDashboard() {
   try {
@@ -140,5 +146,123 @@ async function loadAdminEvents() {
     eventsMessage.textContent = "Unable to load events.";
   }
 }
+
+// Open the event creation form
+function openCreateEventForm() {
+  createEventPanel.hidden = false;
+  showCreateEventButton.hidden = true;
+  showCreateEventButton.setAttribute("aria-expanded", "true");
+
+  createEventMessage.textContent = "";
+  createEventMessage.classList.remove("success", "error");
+
+  document.getElementById("event-name").focus();
+}
+
+// Close the event creation form
+function closeCreateEventForm() {
+  createEventPanel.hidden = true;
+  showCreateEventButton.hidden = false;
+  showCreateEventButton.setAttribute("aria-expanded", "false");
+
+  createEventForm.reset();
+  createEventMessage.textContent = "";
+  createEventMessage.classList.remove("success", "error");
+
+  showCreateEventButton.focus();
+}
+
+// Submit a new event to the backend
+async function submitCreateEvent(event) {
+  event.preventDefault();
+
+  const submitButton = createEventForm.querySelector('button[type="submit"]');
+
+  const formData = new FormData(createEventForm);
+
+  createEventMessage.textContent = "";
+  createEventMessage.classList.remove("success", "error");
+
+  const eventDate = new Date(formData.get("event_date"));
+
+  if (Number.isNaN(eventDate.getTime()) || eventDate <= new Date()) {
+    createEventMessage.textContent =
+      "Please select a valid date and time in the future.";
+
+    createEventMessage.classList.add("error");
+    return;
+  }
+
+  const eventData = {
+    event_name: formData.get("event_name").trim(),
+    description: formData.get("description").trim(),
+    event_date: eventDate.toISOString(),
+    location: formData.get("location").trim(),
+    max_participants: Number(formData.get("max_participants")),
+  };
+
+  try {
+    submitButton.disabled = true;
+    cancelCreateEventButton.disabled = true;
+    submitButton.textContent = "Creating Event...";
+
+    createEventMessage.textContent = "Creating your event...";
+
+    const response = await fetch(`${API_BASE_URL}/api/admin/events`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(eventData),
+    });
+
+    if (response.status === 401) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    if (response.status === 403) {
+      throw new Error("Administrator access required.");
+    }
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      let errorMessage = "Unable to create event.";
+
+      if (typeof result.detail === "string") {
+        errorMessage = result.detail;
+      } else if (Array.isArray(result.detail)) {
+        errorMessage = result.detail.map((error) => error.msg).join("; ");
+      }
+
+      throw new Error(errorMessage);
+    }
+
+    createEventForm.reset();
+
+    await Promise.all([loadAdminStatistics(), loadAdminEvents()]);
+
+    createEventMessage.textContent = result.message;
+    createEventMessage.classList.add("success");
+  } catch (error) {
+    console.error("Event creation error:", error);
+
+    createEventMessage.textContent = error.message;
+    createEventMessage.classList.add("error");
+  } finally {
+    submitButton.disabled = false;
+    cancelCreateEventButton.disabled = false;
+    submitButton.textContent = "Create Event";
+  }
+}
+
+// Event listeners
+showCreateEventButton.addEventListener("click", openCreateEventForm);
+
+cancelCreateEventButton.addEventListener("click", closeCreateEventForm);
+
+createEventForm.addEventListener("submit", submitCreateEvent);
 
 loadAdminDashboard();

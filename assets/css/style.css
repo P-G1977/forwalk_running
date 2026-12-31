@@ -824,10 +824,7 @@ main {
 
 .admin-statistics {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 220px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 20px;
   margin-top: 25px;
 }
@@ -920,6 +917,117 @@ main {
 
 #admin-events-message {
   margin-top: 15px;
+}
+
+/* Administrator event creation */
+
+.admin-button,
+.admin-button-secondary {
+  padding: 12px 20px;
+  border: 1px solid var(--forest, #243d32);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin-button {
+  background-color: var(--forest, #243d32);
+  color: #fff;
+}
+
+.admin-button:hover {
+  background-color: var(--sage, #66816b);
+}
+
+.admin-button-secondary {
+  background-color: #fff;
+  color: var(--forest, #243d32);
+}
+
+.admin-button-secondary:hover {
+  background-color: #dce5d6;
+}
+
+.admin-button:disabled,
+.admin-button-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#show-create-event {
+  margin-top: 20px;
+}
+
+#create-event-panel {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: #fff;
+  border-left: 5px solid var(--sage, #66816b);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#create-event-panel h3 {
+  color: var(--forest, #243d32);
+  margin-bottom: 10px;
+}
+
+#create-event-form {
+  margin-top: 25px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.admin-form-group label {
+  font-weight: 600;
+  color: var(--forest, #243d32);
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8c5b5;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: var(--forest, #243d32);
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+  outline: 2px solid var(--sage, #66816b);
+  outline-offset: 2px;
+}
+
+.admin-form-group textarea {
+  resize: vertical;
+}
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#create-event-message {
+  margin-top: 15px;
+}
+
+#create-event-message.success {
+  color: var(--forest, #243d32);
+}
+
+#create-event-message.error {
+  color: #b42318;
 }
 
 /* Tablets */
