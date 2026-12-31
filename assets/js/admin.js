@@ -177,6 +177,8 @@ async function submitCreateEvent(event) {
   event.preventDefault();
 
   const submitButton = createEventForm.querySelector('button[type="submit"]');
+  // Prevent duplicate submissions while a request is in progress
+  if (submitButton.disabled) return;
 
   const formData = new FormData(createEventForm);
 

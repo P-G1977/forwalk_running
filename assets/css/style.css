@@ -950,6 +950,12 @@ main {
   background-color: #dce5d6;
 }
 
+.admin-button:focus-visible,
+.admin-button-secondary:focus-visible {
+  outline: 2px solid var(--forest, #243d32);
+  outline-offset: 3px;
+}
+
 .admin-button:disabled,
 .admin-button-secondary:disabled {
   opacity: 0.6;
